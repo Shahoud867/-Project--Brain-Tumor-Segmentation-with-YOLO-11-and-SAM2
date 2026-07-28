@@ -1,0 +1,36 @@
+# Default configuration for the tumor detection + segmentation pipeline.
+# Override any field with a copy of this file (see configs/README.md).
+
+data:
+  root: data
+  train_split: train
+  val_split: valid
+  data_yaml: data.yaml
+  class_names:
+    - no_tumor
+    - glioma
+    - meningioma
+    - pituitary
+    - space_occupying_lesion
+
+detector:
+  weights: yolov8n.pt
+  image_size: 640
+  confidence_threshold: 0.25
+  iou_threshold: 0.45
+  device: auto
+
+segmenter:
+  checkpoint: sam2_hiera_small.pt
+  model_config: sam2_hiera_s.yaml
+  device: auto
+  multimask_output: false
+
+train:
+  epochs: 100
+  batch_size: 16
+  image_size: 640
+  device: auto
+  project: runs/detect
+  experiment_name: tumor_yolo
+  seed: 42
