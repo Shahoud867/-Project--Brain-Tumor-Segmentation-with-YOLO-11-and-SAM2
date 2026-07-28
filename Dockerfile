@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM python:3.11-slim AS base
+FROM python:3.14-slim AS base
 
 # Runtime OS deps for opencv (headless build still needs libgl/glib on some slim images)
 RUN apt-get update \
