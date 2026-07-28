@@ -1,0 +1,36 @@
+# Minimal config used only by the CI smoke test — tiny model, 1 epoch, CPU.
+# Never use this config for a real training run.
+
+data:
+  root: tests/fixtures/mini_dataset
+  train_split: train
+  val_split: valid
+  data_yaml: data.yaml
+  class_names:
+    - no_tumor
+    - glioma
+    - meningioma
+    - pituitary
+    - space_occupying_lesion
+
+detector:
+  weights: yolov8n.pt
+  image_size: 64
+  confidence_threshold: 0.25
+  iou_threshold: 0.45
+  device: cpu
+
+segmenter:
+  checkpoint: sam2_hiera_small.pt
+  model_config: sam2_hiera_s.yaml
+  device: cpu
+  multimask_output: false
+
+train:
+  epochs: 1
+  batch_size: 2
+  image_size: 64
+  device: cpu
+  project: runs/ci
+  experiment_name: smoke
+  seed: 0
