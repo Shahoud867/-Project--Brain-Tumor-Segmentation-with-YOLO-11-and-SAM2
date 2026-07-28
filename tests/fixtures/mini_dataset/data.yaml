@@ -1,0 +1,9 @@
+path: .
+train: train/images
+val: valid/images
+names:
+  0: no_tumor
+  1: glioma
+  2: meningioma
+  3: pituitary
+  4: space_occupying_lesion
